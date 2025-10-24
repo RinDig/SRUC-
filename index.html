@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Implementation for SRUC Veterinary Services | Eduba</title>
+    <style>
+        :root {
+            --clay-900: #1a1512;
+            --clay-800: #2d2419;
+            --clay-700: #4a3e2f;
+            --clay-600: #6b5d4a;
+            --clay-500: #8d7d69;
+            --clay-400: #b0a594;
+            --clay-300: #d4cdc2;
+            --clay-200: #e8e3dc;
+            --clay-100: #f5f2ee;
+            --sand-50: #faf9f7;
+
+            --amber-600: #d97706;
+            --amber-500: #f59e0b;
+            --amber-100: #fef3c7;
+
+            --sage-700: #3f5f4d;
+            --sage-600: #52725f;
+            --sage-500: #6b8a77;
+            --sage-100: #e8f0ec;
+
+            --rust-600: #b45309;
+            --rust-100: #fef3e8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.7;
+            color: var(--clay-900);
+            background: var(--sand-50);
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        header {
+            background: var(--clay-900);
+            color: var(--sand-50);
+            padding: 24px 0;
+            border-bottom: 3px solid var(--sage-600);
+        }
+
+        .header-content h1 {
+            font-size: 1.6em;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        .tagline {
+            font-size: 0.95em;
+            color: var(--clay-400);
+        }
+
+        .hero {
+            padding: 64px 0;
+            background: linear-gradient(180deg, var(--sand-50) 0%, var(--clay-100) 100%);
+        }
+
+        .hero h2 {
+            font-size: 2.4em;
+            line-height: 1.3;
+            margin-bottom: 24px;
+            color: var(--clay-900);
+            font-weight: 700;
+            letter-spacing: -0.8px;
+        }
+
+        .hero p {
+            font-size: 1.15em;
+            color: var(--clay-700);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        section {
+            padding: 64px 0;
+        }
+
+        h3 {
+            font-size: 1.9em;
+            margin-bottom: 20px;
+            color: var(--clay-900);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        h4 {
+            font-size: 1.4em;
+            margin-bottom: 12px;
+            color: var(--clay-800);
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--clay-700);
+        }
+
+        .context-box {
+            background: var(--sage-100);
+            border-left: 4px solid var(--sage-600);
+            padding: 24px;
+            border-radius: 6px;
+            margin: 32px 0;
+        }
+
+        .context-box p {
+            margin-bottom: 0;
+            color: var(--clay-800);
+        }
+
+        .problem {
+            background: var(--rust-100);
+            border-top: 1px solid var(--clay-300);
+            border-bottom: 1px solid var(--clay-300);
+        }
+
+        /* Enhanced Stats with Progress Bars */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin: 32px 0;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 28px;
+            border-radius: 8px;
+            border: 1px solid var(--clay-300);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 4px;
+            background: var(--rust-600);
+            transition: width 1s ease-out;
+        }
+
+        .stat-item:nth-child(1)::before { width: 42%; }
+        .stat-item:nth-child(2)::before { width: 47%; }
+        .stat-item:nth-child(3)::before { width: 60%; }
+
+        .stat {
+            font-size: 2.8em;
+            font-weight: 700;
+            color: var(--rust-600);
+            display: block;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            color: var(--clay-700);
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .framework {
+            background: white;
+        }
+
+        /* Decision Flow Diagram */
+        .decision-flow {
+            margin: 48px 0;
+            padding: 40px;
+            background: var(--sand-50);
+            border-radius: 12px;
+            border: 2px solid var(--clay-300);
+        }
+
+        .flow-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .flow-start {
+            background: var(--amber-100);
+            border: 2px solid var(--amber-600);
+            padding: 16px 32px;
+            border-radius: 8px;
+            display: inline-block;
+            font-weight: 600;
+            color: var(--clay-900);
+        }
+
+        .flow-arrow {
+            text-align: center;
+            color: var(--sage-600);
+            font-size: 2em;
+            margin: 16px 0;
+        }
+
+        .decision-boxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .decision-box {
+            background: white;
+            border: 2px solid var(--sage-600);
+            border-radius: 8px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .decision-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(26, 21, 18, 0.1);
+        }
+
+        .decision-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 16px;
+        }
+
+        .decision-box h4 {
+            color: var(--sage-700);
+            font-size: 1.2em;
+            margin-bottom: 12px;
+        }
+
+        .decision-box p {
+            margin: 0;
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: var(--clay-700);
+        }
+
+        /* Horizontal Timeline for Phases */
+        .process {
+            background: var(--clay-100);
+        }
+
+        .timeline {
+            margin: 48px 0;
+            position: relative;
+        }
+
+        .timeline-track {
+            height: 4px;
+            background: var(--clay-300);
+            position: absolute;
+            top: 56px;
+            left: 10%;
+            right: 10%;
+            z-index: 0;
+        }
+
+        .timeline-phases {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .phase {
+            background: white;
+            border: 2px solid var(--clay-300);
+            border-radius: 8px;
+            padding: 32px 24px;
+            position: relative;
+        }
+
+        .phase-number {
+            width: 56px;
+            height: 56px;
+            background: var(--amber-600);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5em;
+            margin: 0 auto 20px;
+            border: 4px solid var(--sand-50);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .phase h4 {
+            color: var(--amber-600);
+            margin-bottom: 16px;
+            text-align: center;
+            font-size: 1.3em;
+        }
+
+        .phase ul {
+            margin: 16px 0;
+            padding-left: 20px;
+        }
+
+        .phase li {
+            margin: 10px 0;
+            color: var(--clay-700);
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .phase-outcome {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--clay-300);
+            font-style: italic;
+            color: var(--clay-600);
+            font-size: 0.95em;
+        }
+
+        .tools {
+            background: var(--sage-100);
+            border-top: 1px solid var(--clay-300);
+        }
+
+        .tool-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 32px 0;
+            justify-content: center;
+        }
+
+        .tool-tag {
+            background: white;
+            border: 2px solid var(--sage-600);
+            color: var(--sage-700);
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+
+        .tool-tag:hover {
+            background: var(--sage-600);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(82, 114, 95, 0.2);
+        }
+
+        .meta {
+            background: var(--amber-100);
+            border-top: 1px solid var(--amber-500);
+            border-bottom: 1px solid var(--amber-500);
+        }
+
+        .prep {
+            background: var(--clay-900);
+            color: var(--sand-50);
+        }
+
+        .prep h3 {
+            color: var(--sand-50);
+        }
+
+        .prep ul {
+            margin: 24px 0;
+            padding-left: 24px;
+        }
+
+        .prep li {
+            margin: 12px 0;
+            color: var(--clay-300);
+            font-size: 1.05em;
+        }
+
+        .prep li strong {
+            color: var(--amber-500);
+        }
+
+        footer {
+            background: var(--clay-900);
+            color: var(--clay-400);
+            padding: 32px 0;
+            text-align: center;
+            border-top: 1px solid var(--clay-700);
+        }
+
+        footer p {
+            margin: 8px 0;
+            color: var(--clay-400);
+        }
+
+        @media (max-width: 968px) {
+            .timeline-phases {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .timeline-track {
+                display: none;
+            }
+
+            .decision-boxes {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 16px;
+            }
+
+            .hero h2 {
+                font-size: 1.8em;
+            }
+
+            h3 {
+                font-size: 1.6em;
+            }
+
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .decision-flow {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>Eduba</h1>
+                <div class="tagline">Jake Van Clief + Team</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Protecting Your AI Investment Through Discovery</h2>
+            <p>
+                You've identified a real challenge: veterinary experts spending valuable time on data manipulation instead of diagnostic work. The question isn't whether AI can help, it's how to invest wisely and build lasting capability.
+            </p>
+            <div class="context-box">
+                <p>
+                    <strong>For our upcoming conversation:</strong> This document outlines how we'll work together to discover what actually needs automation, when to use AI versus traditional solutions, and how to build your team's capability to make these decisions independently.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="problem">
+        <div class="container">
+            <h3>Why Most AI Projects Fail</h3>
+            <p>
+                The research is consistent: organizations rush to implementation without understanding what they're solving or whether AI is the right tool.
+            </p>
+
+            <div class="stat-grid">
+                <div class="stat-item">
+                    <span class="stat">42%</span>
+                    <span class="stat-label">of enterprise AI projects are abandoned (up from 17% in 2024)</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat">47%</span>
+                    <span class="stat-label">higher success rate for companies that conduct AI readiness assessments first</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat">60%</span>
+                    <span class="stat-label">of AI project costs come from integration and deployment, not the initial build</span>
+                </div>
+            </div>
+
+            <p style="margin-top: 24px;">
+                Top failure reasons: poor data quality (43%), lack of technical maturity (43%), and skills gaps (35%). Most organizations discover these problems after they've already committed significant resources.
+            </p>
+
+            <p style="margin-top: 16px; font-weight: 500; color: var(--clay-900);">
+                Our approach starts by discovering these realities in weeks, not months, using tools that cost pennies, not thousands.
+            </p>
+        </div>
+    </section>
+
+    <section class="framework">
+        <div class="container">
+            <h3>The Decision Framework</h3>
+            <p>
+                Before building anything, we need to understand when to use different solutions. This is the core capability your team will develop.
+            </p>
+
+            <div class="decision-flow">
+                <div class="flow-header">
+                    <div class="flow-start">Pain Point Identified</div>
+                    <div class="flow-arrow">↓</div>
+                    <p style="color: var(--clay-700); margin: 0; font-weight: 500;">Which solution fits best?</p>
+                </div>
+
+                <div class="decision-boxes">
+                    <div class="decision-box">
+                        <svg class="decision-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M24 4C24 4 16 12 16 20C16 24.4 19.6 28 24 28C28.4 28 32 24.4 32 20C32 12 24 4 24 4Z" stroke="#52725f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 32C12 32 14 30 18 30C22 30 22 34 26 34C30 34 30 30 34 30C38 30 40 32 40 32V44H12V32Z" stroke="#52725f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="24" cy="18" r="2" fill="#52725f"/>
+                        </svg>
+                        <h4>Keep Human</h4>
+                        <p>Veterinary diagnosis, clinical judgment, novel case interpretation. Irreplaceable expertise that defines your value.</p>
+                    </div>
+
+                    <div class="decision-box">
+                        <svg class="decision-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="8" y="8" width="32" height="32" rx="2" stroke="#52725f" stroke-width="2"/>
+                            <path d="M16 16H32M16 24H32M16 32H24" stroke="#52725f" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <h4>Traditional Software</h4>
+                        <p>Deterministic tasks with clear rules. Often the right answer when workflows are consistent and predictable.</p>
+                    </div>
+
+                    <div class="decision-box">
+                        <svg class="decision-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="24" cy="24" r="16" stroke="#52725f" stroke-width="2"/>
+                            <path d="M24 16V24L30 30" stroke="#52725f" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="24" cy="24" r="2" fill="#52725f"/>
+                        </svg>
+                        <h4>AI (Simple Subscriptions)</h4>
+                        <p>ChatGPT, Claude, Gemini, Copilot. Accessible tools for data cleaning, format conversion, basic analysis. Start here to learn what AI handles well.</p>
+                    </div>
+
+                    <div class="decision-box">
+                        <svg class="decision-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="14" cy="14" r="4" stroke="#52725f" stroke-width="2"/>
+                            <circle cx="34" cy="14" r="4" stroke="#52725f" stroke-width="2"/>
+                            <circle cx="14" cy="34" r="4" stroke="#52725f" stroke-width="2"/>
+                            <circle cx="34" cy="34" r="4" stroke="#52725f" stroke-width="2"/>
+                            <path d="M18 14H30M14 18V30M34 18V30M18 34H30" stroke="#52725f" stroke-width="2"/>
+                        </svg>
+                        <h4>AI (Orchestrated Systems)</h4>
+                        <p>Custom agents, MCP servers, multi-step workflows integrated with Labware. Build these only after simple tools prove the concept.</p>
+                    </div>
+                </div>
+            </div>
+
+            <p style="margin-top: 32px; text-align: center; font-weight: 500; color: var(--clay-800);">
+                We'll teach your team to make this call. The goal isn't to use AI everywhere, it's to use the right tool for each job.
+            </p>
+        </div>
+    </section>
+
+    <section class="tools">
+        <div class="container">
+            <h3>Starting With What You Have</h3>
+            <p>
+                We begin with accessible tools your team can experiment with immediately. No procurement delays, no enterprise sales cycles.
+            </p>
+
+            <div class="tool-list">
+                <span class="tool-tag">ChatGPT</span>
+                <span class="tool-tag">Claude</span>
+                <span class="tool-tag">Gemini</span>
+                <span class="tool-tag">GitHub Copilot</span>
+                <span class="tool-tag">Microsoft Copilot</span>
+            </div>
+
+            <p style="text-align: center; max-width: 700px; margin: 0 auto;">
+                Your team chooses what they want to explore. These simple subscriptions (£0-20/month) let us discover what works before investing in custom development.
+            </p>
+
+            <div class="context-box">
+                <p>
+                    <strong>Research shows:</strong> When teams use role-based AI training, 98% say it applies directly to their work and confidence in using AI jumps to 84%. We're not teaching generic AI skills, we're solving your specific data handling problems.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="process">
+        <div class="container">
+            <h3>How We'll Work Together</h3>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 48px;">
+                Three phases that build capability while protecting your investment.
+            </p>
+
+            <div class="timeline">
+                <div class="timeline-track"></div>
+                <div class="timeline-phases">
+                    <div class="phase">
+                        <div class="phase-number">1</div>
+                        <h4>Discovery & Experimentation</h4>
+                        <p style="font-size: 0.95em; margin-bottom: 16px;">
+                            Your team experiments with simple AI tools on their actual pain points. We run focused training sessions (format flexible: half-day intensives or weekly sessions, virtual or in-person) tailored to different experience levels.
+                        </p>
+                        <ul>
+                            <li>Veterinary experts tackle real data tasks using accessible AI tools</li>
+                            <li>Document what works, what breaks, where AI hits limits</li>
+                            <li>Build confidence through hands-on practice</li>
+                            <li>Separate tracks for AI champions versus newcomers</li>
+                        </ul>
+                        <div class="phase-outcome">
+                            Outcome: Working prototypes your team built, real data on what provides value, clear understanding of limitations.
+                        </div>
+                    </div>
+
+                    <div class="phase">
+                        <div class="phase-number">2</div>
+                        <h4>Observation & Assessment</h4>
+                        <p style="font-size: 0.95em; margin-bottom: 16px;">
+                            We watch how your team actually uses what they've built. Measure real impact on veterinary time, data quality, and workflow efficiency.
+                        </p>
+                        <ul>
+                            <li>Collect data on time saved, tasks automated, errors caught</li>
+                            <li>Identify patterns across different team members and use cases</li>
+                            <li>Document where simple tools need enterprise capabilities</li>
+                            <li>Calculate ROI based on actual usage, not projections</li>
+                        </ul>
+                        <div class="phase-outcome">
+                            Outcome: Evidence-based requirements. You know what to build because you've seen it work, not because a vendor promised it would.
+                        </div>
+                    </div>
+
+                    <div class="phase">
+                        <div class="phase-number">3</div>
+                        <h4>Production Implementation</h4>
+                        <p style="font-size: 0.95em; margin-bottom: 16px;">
+                            Build enterprise-grade versions of proven solutions. Your team understands the system because they created the first version.
+                        </p>
+                        <ul>
+                            <li>Custom agents integrated with Labware and existing systems</li>
+                            <li>Traditional software where deterministic solutions make sense</li>
+                            <li>AI orchestration for complex multi-step workflows</li>
+                            <li>Monitoring, security, evaluation frameworks to catch AI errors</li>
+                            <li>Full transparency on ongoing costs</li>
+                        </ul>
+                        <div class="phase-outcome">
+                            Outcome: Production systems you own and understand. No vendor lock-in, internal expertise to maintain and evolve.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="meta">
+        <div class="container">
+            <h3>The Broader Opportunity</h3>
+            <p>
+                SRUC serves Scotland's rural sector. As your team develops this capability, you're not just solving internal challenges, you're building expertise that could serve your clients and the broader Scottish agricultural community.
+            </p>
+            <p>
+                We've delivered similar capability-building programs across organizations in the United States. If this approach proves valuable for your veterinary services team, there may be opportunity to partner on expanding this methodology to others in your sector.
+            </p>
+        </div>
+    </section>
+
+    <section class="prep">
+        <div class="container">
+            <h3>What to Bring to Our Conversation</h3>
+            <ul>
+                <li><strong>Pain points:</strong> Specific data handling tasks consuming veterinary time</li>
+                <li><strong>Team composition:</strong> Who would participate? Mix of AI experience levels?</li>
+                <li><strong>Format preferences:</strong> Half-day intensives vs. weekly sessions? Virtual or in-person?</li>
+                <li><strong>Success metrics:</strong> How would we measure value? (Time saved, tasks automated, scalability?)</li>
+                <li><strong>Labware integration needs:</strong> What data flows need automation as the new system rolls out?</li>
+            </ul>
+
+            <p style="margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--clay-700); color: var(--clay-400);">
+                Looking forward to exploring this together.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p style="color: var(--sand-50); font-weight: 600;">Jake Van Clief | Eduba</p>
+            <p style="margin-top: 16px; font-style: italic;">
+                "We'll tell you when AI isn't the right solution. We'll show you when simpler tools will do the job. We optimize for your success, not our billable hours."
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
